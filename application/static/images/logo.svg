@@ -39,12 +39,18 @@
     <polygon class="st5" points="46.25 22 35.41 22 35.41 11.16 44.63 12.78 46.25 22"/>
   </g>
   <g class="st1">
-    <text class="st0" transform="translate(53.7 29.74) scale(1.15 1)"><tspan x="0" y="0">Study</tspan></text>
+    <g class="st1">
+      <text class="st0" transform="translate(53.7 29.74) scale(1.15 1)"><tspan x="0" y="0">Study</tspan></text>
+    </g>
   </g>
   <g class="st1">
-    <text class="st0" transform="translate(133.51 29.74) scale(1.16 1)"><tspan x="0" y="0">L</tspan></text>
+    <g class="st1">
+      <text class="st0" transform="translate(133.51 29.74) scale(1.16 1)"><tspan x="0" y="0">L</tspan></text>
+    </g>
   </g>
   <g class="st1">
-    <text class="st0" transform="translate(152.15 29.74) scale(1.15 1)"><tspan x="0" y="0">og</tspan></text>
+    <g class="st1">
+      <text class="st0" transform="translate(152.15 29.74) scale(1.15 1)"><tspan x="0" y="0">og</tspan></text>
+    </g>
   </g>
 </svg>
