@@ -1,45 +1,23 @@
 {% extends 'base.html' %}
-
 {% block content %}
-<div class="card">
-    <h2>学習ログ一覧</h2>
+    <div class="sl-list-header">
+        <h2>学習記録一覧</h2>
+        <a href="{{ url_for('logs_bp.studylog_new') }}" class="sl-btn sl-btn-primary">＋ 新しい記録を追加する</a>
+    </div>
 
-    {% if logs %}
-        <ul class="log-list">
-        {% for log in logs %}
-            <li class="log-item category-{{ log.category | lower }}">
-                <div class="log-info">
-                    <span class="log-category-badge">{{ log.category }}</span>
-                    <div class="log-title-wrapper">
-                        <span class="log-title">{{ log.title }}</span>
-                        <div class="log-meta-mobile">
-                            <span class="log-date-text">
-                                {% if log.study_date %}
-                                    ({{ log.study_date }})
-                                {% else %}
-                                    nothing
-                                {% endif %}
-                            </span>
-                        </div>
-                    </div>
+    <div class="sl-list-grid">
+        {% for log in studylogs %}
+            <div class="sl-list-card">
+                <div class="sl-list-left">
+                    <h3 class="sl-list-title">{{ log.title }}</h3>
+                    <span class="sl-badge sl-cat-{{ log.category|lower }}">{{ log.category }}</span>
                 </div>
-                <div class="log-actions-pc">
-                    <span class="log-date-text">
-                        {% if log.study_date %}
-                            ({{ log.study_date }})
-                        {% else %}
-                            nothing
-                        {% endif %}
-                    </span>
-                    <a href="{{ url_for('logs_bp.logs_detail', log_id=log.id) }}" class="btn-detail">詳細を見る</a>
+                
+                <div class="sl-list-right">
+                    <span class="sl-list-date">{{ log.studied_on }}</span>
+                    <a href="{{ url_for('logs_bp.studylog_detail', studylog_id=log.id) }}" class="sl-btn sl-btn-primary sl-btn-sm">詳細を見る</a>
                 </div>
-            </li>
+            </div>
         {% endfor %}
-        </ul>
-    {% else %}
-        <div class="empty-state">
-            <p>まだ学習ログが投稿されていません。最初のログを書いてみましょう！</p>
-        </div>
-    {% endif %}
-</div>
+    </div>
 {% endblock %}

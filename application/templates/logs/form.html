@@ -1,51 +1,65 @@
 {% extends 'base.html' %}
-
 {% block content %}
-<div class="card form-card-minimal">
-    <div class="form-header-minimal">
-        <h2>New Log</h2>
-        <p>学習の記録を残しましょう</p>
+    <div class="sl-form-card">
+        <div class="sl-form-header">
+            <h2>学習記録の登録</h2>
+            <p>今日の学習内容やメモを残しましょう</p>
+        </div>
+
+        <form method="POST" class="sl-form-body">
+            {{ form.hidden_tag() }}
+
+            <!-- タイトル -->
+            <div class="sl-form-group">
+                {{ form.title.label }}
+                {{ form.title(placeholder="例：Flaskでのルーティング基礎") }}
+                {% for error in form.title.errors %}
+                    <span class="sl-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- カテゴリー -->
+            <div class="sl-form-group">
+                {{ form.category.label }}
+                {{ form.category() }}
+                {% for error in form.category.errors %}
+                    <span class="sl-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- 学習時間と学習日を横並びに配置 -->
+            <div class="sl-form-row">
+                <div class="sl-form-group">
+                    {{ form.study_time.label }}
+                    {{ form.study_time(placeholder="例：60") }}
+                    {% for error in form.study_time.errors %}
+                        <span class="sl-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="sl-form-group">
+                    {{ form.studied_on.label }}
+                    {{ form.studied_on() }}
+                    {% for error in form.studied_on.errors %}
+                        <span class="sl-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 本文 -->
+            <div class="sl-form-group">
+                {{ form.body.label }}
+                {{ form.body(placeholder="学んだことや気づきを自由に記入してください") }}
+                {% for error in form.body.errors %}
+                    <span class="sl-form-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- アクションボタン -->
+            <div class="sl-form-actions">
+                <a href="{{ url_for('logs_bp.studylogs') }}" class="sl-btn sl-btn-secondary">キャンセル</a>
+                {{ form.submit(class="sl-btn sl-btn-primary") }}
+            </div>
+        </form>
     </div>
-
-    <form action="/submit" method="POST" class="log-form-minimal">
-        <div class="field-group">
-            <label for="title">タイトル</label>
-            <input type="text" id="title" name="title" class="input-minimal" placeholder="例: Python基礎の復習" required>
-        </div>
-
-        <div class="field-row-minimal">
-            <div class="field-group">
-                <label for="category">カテゴリ</label>
-                <select id="category" name="category" class="input-minimal" required>
-                    <option value="" disabled selected>選択</option>
-                    <option value="Flask">Flask</option>
-                    <option value="HTML">HTML</option>
-                    <option value="JavaScript">JavaScript</option>
-                    <option value="Python">Python</option>
-                    <option value="CSS">CSS</option>
-                </select>
-            </div>
-
-            <div class="field-group">
-                <label for="study_time">学習時間 (分)</label>
-                <input type="number" id="study_time" name="study_time" class="input-minimal" step="5" min="0" placeholder="例: 60" required>
-            </div>
-
-            <div class="field-group">
-                <label for="study_date">学習日</label>
-                <input type="date" id="study_date" name="study_date" class="input-minimal" required>
-            </div>
-        </div>
-
-        <div class="field-group">
-            <label for="body">本文</label>
-            <textarea id="body" name="body" class="input-minimal textarea-minimal" rows="6" placeholder="学んだことや気付きを入力..." required></textarea>
-        </div>
-
-        <div class="form-actions-minimal">
-            <a href="/logs" class="btn-cancel-minimal">戻る</a>
-            <button type="submit" class="btn-submit-minimal">追加する</button>
-        </div>
-    </form>
-</div>
 {% endblock %}

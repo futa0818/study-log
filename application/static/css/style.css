@@ -509,6 +509,429 @@ main {
     display: none;
 }
 
+/* ==========================================================================
+   共通ボタンデザイン（統一スタイル）
+   ========================================================================== */
+.sl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    line-height: 1.4;
+}
+
+/* メインアクション（新規作成・登録・詳細を見る） */
+.sl-btn-primary {
+    background-color: #00a8a8;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 168, 168, 0.2);
+}
+
+.sl-btn-primary:hover {
+    background-color: #008c8c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 168, 168, 0.25);
+}
+
+/* サブアクション（一覧に戻る・キャンセル） */
+.sl-btn-secondary {
+    background-color: #edf2f7;
+    color: #4a5568;
+}
+
+.sl-btn-secondary:hover {
+    background-color: #e2e8f0;
+    color: #1a202c;
+}
+
+/* 小さめサイズ（一覧カード内用） */
+.sl-btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   カテゴリーバッジ ＆ 詳細カードテーマカラー
+   ========================================================================== */
+/* デフォルト（未定義カテゴリー用） */
+.sl-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background-color: #edf2f7;
+    color: #4a5568;
+    border: 1px solid #cbd5e0;
+}
+
+.sl-detail-card {
+    border-top: 6px solid #718096;
+}
+
+/* Flask */
+.sl-cat-flask .sl-badge,
+.sl-badge.sl-cat-flask {
+    background-color: #ebfaff;
+    color: #318fce;
+    border-color: #bee3f8;
+}
+.sl-detail-card.sl-cat-flask {
+    border-top-color: #318fce;
+    background: linear-gradient(to bottom, #f7fcff 0%, #ffffff 120px);
+}
+
+/* HTML */
+.sl-cat-html .sl-badge,
+.sl-badge.sl-cat-html {
+    background-color: #fff0f0;
+    color: #dd2020;
+    border-color: #fed7d7;
+}
+.sl-detail-card.sl-cat-html {
+    border-top-color: #dd2020;
+    background: linear-gradient(to bottom, #fff8f8 0%, #ffffff 120px);
+}
+
+/* JavaScript */
+.sl-cat-javascript .sl-badge,
+.sl-badge.sl-cat-javascript {
+    background-color: #fffdf0;
+    color: #b7950b;
+    border-color: #fefcbf;
+}
+.sl-detail-card.sl-cat-javascript {
+    border-top-color: #ddba20;
+    background: linear-gradient(to bottom, #fffef5 0%, #ffffff 120px);
+}
+
+/* Python */
+.sl-cat-python .sl-badge,
+.sl-badge.sl-cat-python {
+    background-color: #f0f4ff;
+    color: #3134ce;
+    border-color: #c3dafe;
+}
+.sl-detail-card.sl-cat-python {
+    border-top-color: #3134ce;
+    background: linear-gradient(to bottom, #f7f9ff 0%, #ffffff 120px);
+}
+
+/* CSS */
+.sl-cat-css .sl-badge,
+.sl-badge.sl-cat-css {
+    background-color: #f6f0ff;
+    color: #8231ce;
+    border-color: #e9d8fd;
+}
+.sl-detail-card.sl-cat-css {
+    border-top-color: #8231ce;
+    background: linear-gradient(to bottom, #fbf7ff 0%, #ffffff 120px);
+}
+
+/* ==========================================================================
+   1. 詳細ページ (detail.html)
+   ========================================================================== */
+.sl-detail-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 0 auto 24px auto;
+}
+
+/* 上部：左上にタイトル、右上にログID */
+.sl-detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.sl-detail-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #1a365d;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.sl-detail-id {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* タイトルのすぐ下のカテゴリー */
+.sl-detail-cat-area {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+/* 勉強時間と勉強した日の横並びボックス */
+.sl-detail-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    background-color: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.sl-stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sl-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #718096;
+}
+
+.sl-stat-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* 本文エリア */
+.sl-detail-body-section {
+    margin-bottom: 24px;
+}
+
+.sl-detail-body-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+.sl-detail-body {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 1rem;
+    color: #2d3748;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    min-height: 120px;
+}
+
+/* 小さくログを作成した日 */
+.sl-detail-created {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #a0aec0;
+    margin-bottom: 20px;
+}
+
+.sl-detail-footer {
+    padding-top: 20px;
+    border-top: 1px solid #edf2f7;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* ==========================================================================
+   2. 一覧ページ (list.html)
+   ========================================================================== */
+.sl-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sl-list-header h2 {
+    font-size: 1.5rem;
+    color: #1a365d;
+    margin: 0;
+}
+
+.sl-list-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* カード自体は白背景でシンプルに見やすく */
+.sl-list-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sl-list-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.sl-list-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.sl-list-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0;
+}
+
+/* 右側：勉強した日（薄く目立たなく）＋詳細ボタン */
+.sl-list-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.sl-list-date {
+    font-size: 0.85rem;
+    color: #a0aec0; /* 薄いグレーで目立たないように */
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   3. 新規作成フォーム (form.html)
+   ========================================================================== */
+.sl-form-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 36px;
+    max-width: 720px;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.sl-form-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #edf2f7;
+}
+
+.sl-form-header h2 {
+    font-size: 1.5rem;
+    color: #1a365d;
+    margin-bottom: 4px;
+}
+
+.sl-form-header p {
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+.sl-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 学習時間と学習日を横並びにする行 */
+.sl-form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.sl-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.sl-form-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* input, select, textarea 共通スタイル */
+.sl-form-group input[type="text"],
+.sl-form-group input[type="number"],
+.sl-form-group input[type="date"],
+.sl-form-group select,
+.sl-form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    color: #2d3748;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.sl-form-group input:focus,
+.sl-form-group select:focus,
+.sl-form-group textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #00a8a8;
+    box-shadow: 0 0 0 3px rgba(0, 168, 168, 0.15);
+}
+
+.sl-form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.sl-form-error {
+    color: #e53e3e;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.sl-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #edf2f7;
+}
+
 @media (max-width: 600px) {
     /* ─── ヘッダー・ナビゲーションのスマホ対応 ─── */
     .header-container {
@@ -635,5 +1058,39 @@ main {
 
     .detail-header-clean {
         margin-bottom: 16px;
+    }
+    
+    .sl-detail-card,
+    .sl-form-card {
+        padding: 20px;
+    }
+
+    .sl-detail-title {
+        font-size: 1.3rem;
+    }
+
+    .sl-list-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sl-list-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .sl-form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sl-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .sl-form-actions .sl-btn {
+        width: 100%;
     }
 }

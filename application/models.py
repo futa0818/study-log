@@ -1,4 +1,5 @@
 from .extensions import db
+from datetime import datetime
 
 class StudyLog(db.Model):
     __tablename__ = "studylog"
@@ -41,6 +42,7 @@ class StudyLog(db.Model):
 
     # データベースに登録した日
     created_at = db.Column(
-        db.Integer,
-        nullable=False
+        db.Date,
+        nullable=False, 
+        default=datetime.now
     )

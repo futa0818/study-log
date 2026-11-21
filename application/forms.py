@@ -1,0 +1,53 @@
+from flask_wtf import FlaskForm
+from wtforms import StringField, SubmitField, SelectField, IntegerField, DateField, TextAreaField
+from wtforms.validators import DataRequired, Length, Optional
+
+class StudyLogForm(FlaskForm):
+    title = StringField(
+        "タイトル",
+        validators=[
+            DataRequired(message="タイトルを入力してください"),
+            Length(max=100, message="100文字以内で入力してください")
+        ]
+    )
+
+    category = SelectField(
+        "カテゴリー",
+        choices=[
+            ("", "選択してください"),
+            ("html", "HTML"),
+            ("css", "CSS"),
+            ("javascript", "JavaScript"),
+            ("python", "Python"),
+            ("other", "その他")
+
+        ],
+        validators=[
+            DataRequired(message="カテゴリーを選択してください")
+        ]
+    )
+
+    study_time = IntegerField(
+        "学習時間(分)",
+        validators=[
+            DataRequired(message="学習時間を入力してください")
+        ]
+    )
+
+    studied_on = DateField(
+        "学習日",
+        format="%Y-%m-%d",
+        validators=[
+            DataRequired(message="学習日を入力してください")
+        ]
+    )
+
+    body = TextAreaField(
+        "本文",
+        validators=[
+            Optional(),
+            Length(max=2000, message="2000文字以内で入力してください")
+        ]
+    )
+
+    submit = SubmitField("登録")
