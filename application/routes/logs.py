@@ -52,90 +52,46 @@ def studylog_detail(studylog_id):
         studylog=studylog
     )
 
-# logs = [
-#     {
-#         "id": 1,
-#         "title": "Flaskのルーティングを学習",
-#         "body": "URLとビュー関数の関係を理解した。",
-#         "category": "Flask",
-#         "study_time": 60,
-#         "study_date": "2026/5/28"
-#     },
-#     {
-#         "id": 2,
-#         "title": "htmlの学習",
-#         "body": "htmlの基礎について学べた",
-#         "category": "HTML",
-#         "study_time": 90
-#     },
-#     {
-#         "id": 3,
-#         "title": "pythonの学習",
-#         "body": "pythonの基礎について学べた",
-#         "category": "Python",
-#         "study_time": 40
-#     },
-#     {
-#         "id": 4,
-#         "title": "Flaskの学習",
-#         "body": "Flaskの基礎について学べた",
-#         "category": "Flask",
-#         "study_time": 40
-#     },
-#     {
-#         "id": 5,
-#         "title": "Flaskの学習",
-#         "body": "Flaskの基礎について学べた",
-#         "category": "HTML",
-#         "study_time": 40
-#     },
-#     {
-#         "id": 6,
-#         "title": "Flaskの学習",
-#         "body": "Flaskの基礎について学べた",
-#         "category": "JavaScript",
-#         "study_time": 40
-#     },
-#     {
-#         "id": 7,
-#         "title": "Flaskの学習",
-#         "body": "Flaskの基礎について学べた",
-#         "category": "CSS",
-#         "study_time": 40
-#     }
-# ]
+# 学習記録の編集
+@logs_bp.route("/logs/<int:studylog_id>/edit", methods=["GET", "POST"])
+def studylog_edit(studylog_id):
+    # 編集する対象のデータをデータベースから探す（なければ404）
+    studylog = db.get_or_404(StudyLog, studylog_id)
 
-# @logs_bp.route('/logs')
-# def logs_list():
-#     return render_template('logs/list.html', logs=logs)
+    # 既存のデータをフォームにあらかじめセット（obj=studylog）してフォームを作る
+    form = StudyLogForm(obj=studylog)
 
-# @logs_bp.route('/logs/<int:log_id>')
-# def logs_detail(log_id):
-#     for log in logs:
-#         if log["id"] == log_id:
-#             target_log = log
-#     return render_template('logs/detail.html', log_id=log_id, log=target_log)
+    if form.validate_on_submit():
+        # 送信されてきた新しい内容でデータを上書きする
+        studylog.title = form.title.data
+        studylog.category = form.category.data
+        studylog.study_time = form.study_time.data
+        studylog.studied_on = form.studied_on.data
+        studylog.body = form.body.data
 
-# @logs_bp.route('/logs/new')
-# def logs_form():
-#     return render_template('logs/form.html')
+        # データベースを更新
+        db.session.commit()
 
-# @logs_bp.route('/submit', methods=['POST'])
-# def logs_submit():
-#     title = request.form.get('title')
-#     category = request.form.get('category')
-#     study_time = request.form.get('study_time')
-#     study_date = request.form.get('study_date')
-#     body = request.form.get('body')
-#     new_id = logs[-1]["id"] + 1 if logs else 1
-#     new_log = {
-#         "id": new_id,
-#         "title": title,
-#         "body": body,
-#         "category": category,
-#         "study_time": study_time,
-#         "study_date": study_date
-#     }
-#     logs.append(new_log)
-#     flash('投稿されました！', 'success')
-#     return redirect(url_for('logs_bp.logs_list'))
+        # 編集が終わったら、その記録の詳細ページへリダイレクト
+        return redirect(url_for("logs_bp.studylog_detail", studylog_id=studylog.id))
+
+    # GETアクセスのときは、今のデータがすでに入った状態で form.html を表示する
+    return render_template(
+        "logs/form.html",
+        form=form,
+        edit_mode=True  # テンプレート側で「新規作成か編集か」を判別したい場合に便利です
+    )
+
+
+# 学習記録の削除
+@logs_bp.route("/logs/<int:studylog_id>/delete", methods=["POST"])
+def studylog_delete(studylog_id):
+    # 削除する対象のデータを取得
+    studylog = db.get_or_404(StudyLog, studylog_id)
+
+    # データベースから削除してコミットする
+    db.session.delete(studylog)
+    db.session.commit()
+
+    # 削除が終わったら一覧画面へリダイレクト
+    return redirect(url_for("logs_bp.studylogs"))

@@ -33,9 +33,19 @@
         <!-- 小さくログを作成した日 -->
         <p class="sl-detail-created">作成日時: {{ studylog.created_at }}</p>
 
-        <!-- 統一ボタンで一覧へ戻る -->
+        <!-- ボタンエリア（一覧に戻る ＋ 編集・削除） -->
         <div class="sl-detail-footer">
             <a href="{{ url_for('logs_bp.studylogs') }}" class="sl-btn sl-btn-secondary">一覧に戻る</a>
+            
+            <div class="sl-detail-action-buttons">
+                <!-- 既存の form.html を使い回す編集ページへのリンク -->
+                <a href="{{ url_for('logs_bp.studylog_edit', studylog_id=studylog.id) }}" class="sl-btn sl-btn-primary">編集する</a>
+                
+                <!-- 誤クリック防止の確認ダイアログ付き削除フォーム -->
+                <form action="{{ url_for('logs_bp.studylog_delete', studylog_id=studylog.id) }}" method="POST" onsubmit="return confirm('本当にこの記事を削除しますか？');" style="display: inline;">
+                    <button type="submit" class="sl-btn sl-btn-danger">削除する</button>
+                </form>
+            </div>
         </div>
     </div>
 {% endblock %}

@@ -932,6 +932,31 @@ main {
     border-top: 1px solid #edf2f7;
 }
 
+.sl-detail-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.sl-detail-action-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+/* 削除ボタン用の赤色スタイル */
+.sl-btn-danger {
+    background-color: #e53e3e;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.2);
+    border: none;
+}
+.sl-btn-danger:hover {
+    background-color: #c53030;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(229, 62, 62, 0.25);
+}
+
 @media (max-width: 600px) {
     /* ─── ヘッダー・ナビゲーションのスマホ対応 ─── */
     .header-container {

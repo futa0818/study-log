@@ -36,7 +36,7 @@ class StudyLog(db.Model):
 
     # 勉強した日付
     studied_on = db.Column(
-        db.Integer,
+        db.Date,
         nullable=False
     )
 
