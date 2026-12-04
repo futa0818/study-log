@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, SelectField, IntegerField, DateField, TextAreaField
-from wtforms.validators import DataRequired, Length, Optional
+from wtforms.validators import DataRequired, Length, Optional, Email, EqualTo
+from wtforms import PasswordField
 
 class StudyLogForm(FlaskForm):
     title = StringField(
@@ -20,7 +21,6 @@ class StudyLogForm(FlaskForm):
             ("javascript", "JavaScript"),
             ("python", "Python"),
             ("other", "その他")
-
         ],
         validators=[
             DataRequired(message="カテゴリーを選択してください")
@@ -51,3 +51,50 @@ class StudyLogForm(FlaskForm):
     )
 
     submit = SubmitField("登録")
+
+
+class RegisterForm(FlaskForm):
+    username = StringField(
+        "ユーザー名",
+        validators=[DataRequired(message="ユーザー名を入力してください")]
+    )
+
+    email = StringField(
+        "メールアドレス",
+        validators=[
+            DataRequired(message="メールアドレスを入力してください"),
+            Email(message="有効なメールアドレスを入力してください")
+        ]
+    )
+
+    password = PasswordField(
+        "パスワード",
+        validators=[DataRequired(message="パスワードを入力してください")]
+    )
+
+    confirm_password = PasswordField(
+        "パスワード確認",
+        validators=[
+            DataRequired(message="確認用パスワードを入力してください"),
+            EqualTo("password", message="パスワードが一致しません")
+        ]
+    )
+
+    submit = SubmitField("登録")
+
+
+class LoginForm(FlaskForm):
+    email = StringField(
+        "メールアドレス",
+        validators=[
+            DataRequired(message="メールアドレスを入力してください"),
+            Email(message="有効なメールアドレスを入力してください")
+        ]
+    )
+
+    password = PasswordField(
+        "パスワード",
+        validators=[DataRequired(message="パスワードを入力してください")]
+    )
+
+    submit = SubmitField("ログイン")

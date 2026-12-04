@@ -2,14 +2,19 @@ from flask import Blueprint, render_template, redirect, url_for
 from application.extensions import db
 from application.models import StudyLog
 from application.forms import StudyLogForm
+from flask_login import login_required
+from flask_login import current_user
 
 logs_bp = Blueprint("logs_bp", __name__)
 
 # ログ一覧
 @logs_bp.route("/logs")
+@login_required
 def studylogs():
     studylogs_list = db.session.scalars(
-        db.select(StudyLog).order_by(StudyLog.id)
+        db.select(StudyLog)
+        .filter_by(user_id=current_user.id)  # ← ログイン中のユーザーで絞り込む
+        .order_by(StudyLog.id)
     ).all()
 
     return render_template(
@@ -19,6 +24,7 @@ def studylogs():
 
 # ログ登録
 @logs_bp.route("/logs/new", methods=["GET", "POST"])
+@login_required
 def studylog_new():
     form = StudyLogForm()
 
@@ -28,7 +34,8 @@ def studylog_new():
             category=form.category.data,
             study_time=form.study_time.data,
             studied_on=form.studied_on.data,
-            body=form.body.data
+            body=form.body.data,
+            user_id=current_user.id
         )
 
         db.session.add(new_studylog)

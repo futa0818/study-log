@@ -21,17 +21,28 @@
                     <li><a href="/logs">学習ログ一覧</a></li>
                 </ul>
             </nav>
+            
+            <!-- ユーザー認証部分をヘッダー内にきれいに収める -->
+            <div class="header-auth">
+                {% if current_user.is_authenticated %}
+                    <span class="user-greeting">{{ current_user.username }} さん</span>
+                    <a href="{{ url_for('user.mypage') }}" class="sl-btn sl-btn-secondary sl-btn-sm">マイページ</a>
+                {% else %}
+                    <a href="{{ url_for('user.login') }}" class="sl-btn sl-btn-primary sl-btn-sm">ログイン</a>
+                {% endif %}
+            </div>
         </div>
     </header>
+
     <main>
         {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            <div class="alert alert-success">
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-            </div>
-        {% endif %}
+            {% if messages %}
+                <div class="alert alert-success" style="margin-bottom: 20px; padding: 12px; background-color: #e6fffa; border: 1px solid #b2f5ea; color: #234e52; border-radius: 8px;">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
         {% endwith %}
 
         {% block content %}
