@@ -51,12 +51,12 @@ class StudyLog(db.Model):
 
     user_id = db.Column(
         db.Integer,
-        db.ForeignKey("accounts.id"),
+        db.ForeignKey("users.id"),
         nullable=False
     )
 
-class Account(UserMixin, db.Model):
-    __tablename__ = "accounts"
+class User(UserMixin, db.Model):
+    __tablename__ = "users"
 
     id = db.Column(
         db.Integer,
@@ -93,4 +93,4 @@ class Account(UserMixin, db.Model):
 
 @login_manager.user_loader
 def load_user(user_id):
-    return db.session.get(Account, int(user_id))
+    return db.session.get(User, int(user_id))

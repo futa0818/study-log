@@ -1,7 +1,7 @@
 from flask import Blueprint
 from flask import render_template, redirect, url_for, flash
 from application.extensions import db
-from application.models import Account
+from application.models import User
 from application.forms import RegisterForm
 from flask_login import login_user
 from application.forms import LoginForm
@@ -21,7 +21,7 @@ def register():
     if form.validate_on_submit():
 
         existing_user = db.session.scalar(
-            db.select(Account).filter_by(
+            db.select(User).filter_by(
                 email=form.email.data
             )
         )
@@ -33,7 +33,7 @@ def register():
                 form=form
             )
 
-        user = Account(
+        user = User(
             username=form.username.data,
             email=form.email.data
         )
@@ -59,7 +59,7 @@ def login():
     if form.validate_on_submit():
 
         user = db.session.scalar(
-            db.select(Account).filter_by(
+            db.select(User).filter_by(
                 email=form.email.data
             )
         )
